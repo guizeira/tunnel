@@ -23,7 +23,7 @@ RUN mkdir -p /out/releases && \
     CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o /out/releases/tunnel-windows-amd64.exe  ./
 
 # ---- runtime ----
-FROM alpine:3.20
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata && \
     addgroup -S tunnel && adduser -S -G tunnel tunnel
 WORKDIR /app
