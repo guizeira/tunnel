@@ -469,7 +469,7 @@ main {
    never overlaps the code. */
 @media (max-width: 640px) {
   .codeblock {
-    padding: 14px 14px 52px 14px;
+    padding: 14px;
     font-size: 12.5px;
     white-space: pre-wrap;
     /* overflow-wrap:anywhere só quebra URLs/strings longas que não caberiam
@@ -478,6 +478,11 @@ main {
     overflow-wrap: anywhere;
     word-break: normal;
     overflow-x: hidden;
+  }
+  /* Só codeblock com botão copiar reserva espaço no rodapé; sem botão (step 2)
+     o padding-bottom extra virava uma faixa preta vazia. */
+  .codeblock:has(.copy-btn) {
+    padding-bottom: 52px;
   }
   .copy-btn {
     top: auto;
