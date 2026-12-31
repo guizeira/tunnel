@@ -1,0 +1,22 @@
+services:
+  tunnel:
+    build:
+      context: .
+    image: prod-tunnel
+    container_name: tunnel
+    restart: always
+    environment:
+      BASE_URL: https://tunnel.gfonseca.site
+    networks:
+      prod_app_network:
+        ipv4_address: 172.25.0.180
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.tunnel.rule: "Host(`tunnel.gfonseca.site`)"
+      traefik.http.routers.tunnel.entrypoints: "websecure"
+      traefik.http.routers.tunnel.tls.certresolver: "letsencrypt"
+      traefik.http.services.tunnel.loadbalancer.server.port: "8080"
+
+networks:
+  prod_app_network:
+    external: true
