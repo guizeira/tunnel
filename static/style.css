@@ -472,7 +472,11 @@ main {
     padding: 14px 14px 52px 14px;
     font-size: 12.5px;
     white-space: pre-wrap;
-    word-break: break-all;
+    /* overflow-wrap:anywhere só quebra URLs/strings longas que não caberiam
+       sozinhas; mantém o resto nas fronteiras naturais. word-break:break-all
+       cortava "tunnel" como "tu|nnel", que ficava ilegível. */
+    overflow-wrap: anywhere;
+    word-break: normal;
     overflow-x: hidden;
   }
   .copy-btn {
