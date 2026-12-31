@@ -1,8 +1,7 @@
 services:
   tunnel:
-    build:
-      context: .
-    image: prod-tunnel
+    image: ghcr.io/guizeira/tunnel:latest
+    pull_policy: always
     container_name: tunnel
     restart: always
     environment:
