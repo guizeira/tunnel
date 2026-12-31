@@ -14,11 +14,28 @@ const (
 	maxMessageSize = 4 << 20   // 4 MB per WS message (= max req/resp body)
 	tunnelIdleTTL  = 10 * time.Minute
 	pingInterval   = 25 * time.Second
+
+	// DoS caps: an open WS keeps a Tunnel alive (~44 KB) for the idle TTL.
+	maxTunnelsPerIP = 10                // rolling 1 h window
+	maxTunnelsTotal = 1000              // global registry ceiling
+	wsRateWindow    = 1 * time.Hour
 )
+
+var wsLimit = newWSLimiter(maxTunnelsPerIP, wsRateWindow)
 
 // handleWS upgrades an incoming connection, registers a new tunnel, and
 // shuttles messages between the client's socket and the registry.
 func (s *server) handleWS(w http.ResponseWriter, r *http.Request) {
+	ip := clientIP(r)
+	if !wsLimit.Allow(ip) {
+		http.Error(w, "too many tunnels from this IP (max "+itoa(maxTunnelsPerIP)+"/h)", http.StatusTooManyRequests)
+		return
+	}
+	if s.reg.count() >= maxTunnelsTotal {
+		http.Error(w, "server at tunnel capacity, try again later", http.StatusServiceUnavailable)
+		return
+	}
+
 	c, err := websocket.Accept(w, r, &websocket.AcceptOptions{
 		InsecureSkipVerify: true, // CF/Traefik strip Origin; path and TLS already gate it
 		CompressionMode:    websocket.CompressionDisabled,
