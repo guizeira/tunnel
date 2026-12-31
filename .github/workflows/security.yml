@@ -35,18 +35,19 @@ jobs:
   gosec-client:
     name: gosec (client module)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: client
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: client/go.mod
-      - uses: securego/gosec@master
-        with:
-          args: "-no-fail -fmt sarif -out gosec-client.sarif ./..."
-          working-directory: client
+      # O input `working-directory` do securego/gosec@master não escreve o SARIF onde
+      # declara: roda `gosec` dentro do container Docker e o `-out` cai num path que o
+      # upload-sarif não encontra. Rodar o binário direto após setup-go é determinístico.
+      - name: install gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+      - name: run gosec (client)
+        working-directory: client
+        run: gosec -no-fail -fmt sarif -out gosec-client.sarif ./...
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
         with:
