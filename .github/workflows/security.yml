@@ -45,12 +45,12 @@ jobs:
           go-version-file: client/go.mod
       - uses: securego/gosec@master
         with:
-          args: "-no-fail -fmt sarif -out ../gosec-client.sarif ./..."
+          args: "-no-fail -fmt sarif -out gosec-client.sarif ./..."
           working-directory: client
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
         with:
-          sarif_file: gosec-client.sarif
+          sarif_file: client/gosec-client.sarif
           category: gosec-client
 
   trivy:
