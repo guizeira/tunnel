@@ -14,8 +14,9 @@
   <meta name="theme-color" content="#4a1d96">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%237c3aed' rx='8' width='32' height='32'/><path fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 16h8l4-6h8M6 16l4 6h8'/></svg>">
   <link rel="preload" href="/static/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/style.css?v=1">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <script src="/static/theme.js?v=1"></script>
+  <script src="/static/tabs.js?v=1" defer></script>
 </head>
 <body>
 
@@ -47,40 +48,60 @@
     <div class="step">
       <span class="step-num">1</span>
       <div>
-        <h2>Baixa o cliente</h2>
-        <p>Um binário Go estático, ~5 MB. Escolhe o teu sistema:</p>
-        <div class="dl-grid">
-          <a class="dl" href="/dl/tunnel-linux-amd64" download>
-            <span class="dl-os">Linux</span><span class="dl-arch">amd64</span>
-          </a>
-          <a class="dl" href="/dl/tunnel-linux-arm64" download>
-            <span class="dl-os">Linux</span><span class="dl-arch">arm64</span>
-          </a>
-          <a class="dl" href="/dl/tunnel-darwin-amd64" download>
-            <span class="dl-os">macOS</span><span class="dl-arch">Intel</span>
-          </a>
-          <a class="dl" href="/dl/tunnel-darwin-arm64" download>
-            <span class="dl-os">macOS</span><span class="dl-arch">Apple&nbsp;Silicon</span>
-          </a>
-          <a class="dl" href="/dl/tunnel-windows-amd64.exe" download>
-            <span class="dl-os">Windows</span><span class="dl-arch">amd64</span>
-          </a>
+        <h2>Escolhe o teu sistema</h2>
+        <div class="os-tabs" role="tablist" aria-label="Sistema operacional">
+          <button type="button" class="os-tab is-active" data-os="linux-amd64" role="tab" aria-selected="true">Linux amd64</button>
+          <button type="button" class="os-tab" data-os="linux-arm64" role="tab" aria-selected="false">Linux arm64</button>
+          <button type="button" class="os-tab" data-os="darwin-amd64" role="tab" aria-selected="false">macOS Intel</button>
+          <button type="button" class="os-tab" data-os="darwin-arm64" role="tab" aria-selected="false">macOS Apple Silicon</button>
+          <button type="button" class="os-tab" data-os="windows" role="tab" aria-selected="false">Windows</button>
+        </div>
+
+        <div class="os-panels">
+          <div class="os-panel is-active" data-os="linux-amd64" role="tabpanel">
+            <p class="muted">Cola no terminal, troca <code>3000</code> pela porta do teu servidor local:</p>
+            <pre class="codeblock"><button type="button" class="copy-btn" aria-label="Copiar">copiar</button><code>curl -LO {{.BaseURL}}/dl/tunnel-linux-amd64
+chmod +x tunnel-linux-amd64
+./tunnel-linux-amd64 3000</code></pre>
+          </div>
+
+          <div class="os-panel" data-os="linux-arm64" role="tabpanel" hidden>
+            <p class="muted">Cola no terminal, troca <code>3000</code> pela porta do teu servidor local:</p>
+            <pre class="codeblock"><button type="button" class="copy-btn" aria-label="Copiar">copiar</button><code>curl -LO {{.BaseURL}}/dl/tunnel-linux-arm64
+chmod +x tunnel-linux-arm64
+./tunnel-linux-arm64 3000</code></pre>
+          </div>
+
+          <div class="os-panel" data-os="darwin-amd64" role="tabpanel" hidden>
+            <p class="muted">Cola no terminal, troca <code>3000</code> pela porta do teu servidor local:</p>
+            <pre class="codeblock"><button type="button" class="copy-btn" aria-label="Copiar">copiar</button><code>curl -LO {{.BaseURL}}/dl/tunnel-darwin-amd64
+chmod +x tunnel-darwin-amd64
+xattr -d com.apple.quarantine tunnel-darwin-amd64 2&gt;/dev/null
+./tunnel-darwin-amd64 3000</code></pre>
+          </div>
+
+          <div class="os-panel" data-os="darwin-arm64" role="tabpanel" hidden>
+            <p class="muted">Cola no terminal, troca <code>3000</code> pela porta do teu servidor local:</p>
+            <pre class="codeblock"><button type="button" class="copy-btn" aria-label="Copiar">copiar</button><code>curl -LO {{.BaseURL}}/dl/tunnel-darwin-arm64
+chmod +x tunnel-darwin-arm64
+xattr -d com.apple.quarantine tunnel-darwin-arm64 2&gt;/dev/null
+./tunnel-darwin-arm64 3000</code></pre>
+          </div>
+
+          <div class="os-panel" data-os="windows" role="tabpanel" hidden>
+            <p class="muted">Baixa o executável e roda pelo PowerShell/CMD passando a porta:</p>
+            <a class="dl-btn" href="/dl/tunnel-windows-amd64.exe" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+              <span>Baixar <code>tunnel-windows-amd64.exe</code></span>
+            </a>
+            <pre class="codeblock"><button type="button" class="copy-btn" aria-label="Copiar">copiar</button><code>.\tunnel-windows-amd64.exe 3000</code></pre>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="step">
       <span class="step-num">2</span>
-      <div>
-        <h2>Deixa executável e roda</h2>
-        <pre class="codeblock"><code>chmod +x tunnel-linux-amd64
-./tunnel-linux-amd64 3000</code></pre>
-        <p class="muted">Troca <code>3000</code> pela porta do teu servidor local.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <span class="step-num">3</span>
       <div>
         <h2>Usa a URL que apareceu</h2>
         <pre class="codeblock"><code>tunnel ativo

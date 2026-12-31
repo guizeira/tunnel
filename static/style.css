@@ -338,34 +338,94 @@ main {
 }
 .muted { color: var(--muted); font-size: 13px; }
 
-/* ---------- download grid ---------- */
+/* ---------- os tabs ---------- */
 
-.dl-grid {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-}
-.dl {
+.os-tabs {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 14px 16px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  padding: 4px;
   background: var(--code-bg);
   border: 1px solid var(--line);
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+}
+.os-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: 600 13px/1 var(--sans);
+  letter-spacing: .01em;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+  white-space: nowrap;
+}
+.os-tab:hover { color: var(--text); background: rgba(124,58,237,.08); }
+.os-tab.is-active {
+  background: var(--accent-bg);
+  color: #fff;
+}
+.os-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.os-panel[hidden] { display: none; }
+.os-panel { animation: panelFade .25s ease-out; }
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Windows direct download button */
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background: var(--accent-bg);
+  color: #fff;
   border-radius: var(--radius-sm);
   text-decoration: none;
-  color: var(--text);
-  transition: border-color .18s, transform .18s, background .18s;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(124,58,237,.25);
+  transition: transform .18s, background .18s;
 }
-.dl:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  background: var(--accent-soft);
+.dl-btn:hover { background: var(--accent-bg-hover); transform: translateY(-1px); }
+.dl-btn code { background: rgba(255,255,255,.18); color: #fff; padding: 2px 6px; border-radius: 4px; font: 500 12px var(--mono); }
+.dl-btn .icon { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- copy button on codeblock ---------- */
+
+.codeblock { position: relative; }
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  appearance: none;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
 }
-.dl-os { font-weight: 700; font-size: 15px; }
-.dl-arch { font: 500 12px var(--mono); color: var(--muted); }
+.copy-btn:hover { color: var(--text); border-color: var(--accent); }
+.copy-btn.is-copied {
+  color: #fff;
+  background: var(--ok);
+  border-color: var(--ok);
+}
 
 /* ---------- codeblock ---------- */
 
