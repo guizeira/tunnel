@@ -8,6 +8,9 @@ A public HTTPS URL that forwards straight to `localhost:3000`. Stripe, GitHub, O
 
 [**Open tunnel.gfonseca.site**](https://tunnel.gfonseca.site)
 
+[![CI](https://github.com/guizeira/tunnel/actions/workflows/ci.yml/badge.svg)](https://github.com/guizeira/tunnel/actions/workflows/ci.yml)
+[![Security](https://github.com/guizeira/tunnel/actions/workflows/security.yml/badge.svg)](https://github.com/guizeira/tunnel/actions/workflows/security.yml)
+
 </div>
 
 ## Why
