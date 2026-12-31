@@ -353,6 +353,27 @@ main {
   width: fit-content;
   max-width: 100%;
 }
+@media (max-width: 640px) {
+  /* On small screens the tab bar must scroll internally, not expand its
+     container. width:100% + min-width:0 forces flex children to stay inside. */
+  .os-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .os-tabs::-webkit-scrollbar { display: none; }
+  .os-tab { flex-shrink: 0; scroll-snap-align: start; padding: 9px 12px; font-size: 12.5px; }
+  /* Protect parent containers from inner content widening them */
+  .step > div { min-width: 0; }
+  .os-panels { min-width: 0; }
+}
 .os-tab {
   appearance: none;
   background: transparent;
@@ -403,7 +424,6 @@ main {
 
 /* ---------- copy button on codeblock ---------- */
 
-.codeblock { position: relative; }
 .copy-btn {
   position: absolute;
   top: 8px;
@@ -427,11 +447,13 @@ main {
   border-color: var(--ok);
 }
 
+
 /* ---------- codeblock ---------- */
 
 .codeblock {
+  position: relative;
   margin-top: 10px;
-  padding: 14px 16px;
+  padding: 14px 76px 14px 16px;   /* right padding reserves copy-btn space */
   background: var(--code-bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -441,6 +463,26 @@ main {
   text-wrap: pretty;
 }
 .codeblock code { background: transparent; color: inherit; padding: 0; }
+
+/* On narrow screens the long curl URL should wrap instead of forcing a
+   horizontal scroll, and the copy button should sit at the bottom so it
+   never overlaps the code. */
+@media (max-width: 640px) {
+  .codeblock {
+    padding: 14px 14px 52px 14px;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: hidden;
+  }
+  .copy-btn {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+  }
+}
 
 /* ---------- use cases ---------- */
 
