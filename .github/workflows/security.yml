@@ -44,7 +44,9 @@ jobs:
       # declara: roda `gosec` dentro do container Docker e o `-out` cai num path que o
       # upload-sarif não encontra. Rodar o binário direto após setup-go é determinístico.
       - name: install gosec
-        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+        # v2.22.x é a última série que compila com Go 1.23 (a partir de v2.31 exige 1.26.7+).
+        # setup-go@v7 força GOTOOLCHAIN=local, então não dá pra confiar em @latest.
+        run: go install github.com/securego/gosec/v2/cmd/gosec@v2.22.5
       - name: run gosec (client)
         working-directory: client
         run: gosec -no-fail -fmt sarif -out gosec-client.sarif ./...
